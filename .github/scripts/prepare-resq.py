@@ -8,7 +8,7 @@ import re
 from urllib.request import urlopen
 
 BASE = "https://resq-backend--resq-8c54f.us-east4.hosted.app/updates/v1/"
-OUTPUT = Path("resq")
+OUTPUT = Path("resq/play")
 with urlopen(BASE + "manifest.json", timeout=60) as response:
     manifest = json.load(response)
 digest = manifest["sha256"]
