@@ -24,7 +24,7 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare ResQ browser game
-        run: python3 .github/scripts/prepare-resq.py
+        run: python3 .github/scripts/prepare-resq.py --release .github/resq-release
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
