@@ -3,20 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09110d">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Public pages for mobile apps and projects by Trey Spooner.">
   <title>Apps & Projects | Trey Spooner</title>
   <style>
-    :root{--bg:#09110d;--panel:#101b15;--line:#26382d;--text:#f4f8f5;--muted:#a9b9af;--green:#80c992;--blue:#6eb4e5}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{min-height:100vh;margin:0;background:radial-gradient(circle at 75% 5%,#193724 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    a{color:inherit}.wrap{width:min(1040px,calc(100% - 40px));margin:auto}header{padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:-.02em}main{padding:clamp(64px,10vw,118px) 0}.eyebrow{color:var(--green);font-size:.78rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}h1{max-width:760px;margin:12px 0 18px;font-size:clamp(2.8rem,8vw,5.8rem);line-height:.96;letter-spacing:-.06em}.lead{max-width:650px;margin:0 0 48px;color:var(--muted);font-size:1.08rem;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.card{min-height:250px;padding:28px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));text-decoration:none;transition:.2s ease}.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--green);outline:none}.icon{width:72px;height:72px;display:block;object-fit:contain;border-radius:18px;flex:none}.icon.resq-icon{background:#f1f6f7;padding:5px}.card h2{margin:25px 0 8px;font-size:1.45rem}.card p{margin:0;color:var(--muted);line-height:1.6}.open{margin-top:auto;padding-top:24px;font-size:.9rem;font-weight:800;color:var(--green)}footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --text: #17202c;
+      --muted: #566171;
+      --line: #e2e6eb;
+      --accent: #245da8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1000px, calc(100% - 48px)); margin-inline: auto; }
+    header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .brand { font-size: .92rem; font-weight: 700; letter-spacing: -.015em; }
+    main { flex: 1; padding: clamp(48px, 7vw, 86px) 0 72px; }
+    .eyebrow { color: var(--muted); font-size: .73rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 10px 0 14px; font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.08; letter-spacing: -.05em; }
+    .lead { max-width: 650px; margin: 0 0 36px; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      min-width: 0;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      column-gap: 20px;
+      row-gap: 8px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      text-decoration: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { border-color: #9eafc3; box-shadow: 0 4px 16px rgba(23, 32, 44, .06); }
+    .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .icon { grid-column: 1; grid-row: 1 / span 2; width: 72px; height: 72px; display: block; object-fit: contain; border-radius: 16px; }
+    .icon.resq-icon { background: #f1f6f7; padding: 5px; }
+    .card h2 { grid-column: 2; margin: 0; font-size: 1.2rem; line-height: 1.35; letter-spacing: -.025em; }
+    .card p { grid-column: 2; margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.6; }
+    .open { grid-column: 2; padding-top: 10px; color: var(--accent); font-size: .87rem; font-weight: 650; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    @media (max-width: 740px) {
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .wrap { width: calc(100% - 36px); }
+      .card { padding: 22px; }
+    }
+    @media (max-width: 380px) {
+      .card { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; padding: 18px; }
+      .icon { width: 56px; height: 56px; border-radius: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
   </style>
 </head>
 <body>
   <header><div class="wrap brand">Trey Spooner · Apps & Projects</div></header>
   <main class="wrap">
-    <span class="eyebrow">Public project pages</span>
-    <h1>Useful tools, built for the real world.</h1>
+    <h1>Apps &amp; Projects</h1>
     <p class="lead">Choose a project to learn what it does, review its privacy practices, and find official support information.</p>
     <div class="grid">
       <a class="card" href="./field-programmer/">
