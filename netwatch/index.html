@@ -17,6 +17,11 @@
     @media(max-width:850px){.hero-grid,.privacy-grid{grid-template-columns:1fr;gap:36px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.preview{max-width:520px;width:100%;margin:auto}}
     @media(max-width:520px){.wrap{width:calc(100% - 28px)}.features{grid-template-columns:1fr}.navlinks{gap:14px}.preview{padding:17px}.entry{gap:8px}section.content{padding:56px 0}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    [hidden]{display:none!important}
+    .app-screenshot{width:min(100%,312px);margin:0 auto;text-align:center}
+    .app-screenshot a{display:block;border:7px solid #071525;border-radius:28px;overflow:hidden;background:#f3f6fa;box-shadow:0 25px 65px #07152580}
+    .app-screenshot img{display:block;width:100%;height:auto}
+    .app-screenshot figcaption{font-size:.78rem;color:#d5e3f4;margin-top:12px}
   </style>
 </head>
 <body>
@@ -27,7 +32,13 @@
   <main id="top">
     <section class="hero"><div class="wrap hero-grid">
       <div><div class="eyebrow">Android · Amateur radio &amp; mesh</div><h1>Never miss <span>a net.</span></h1><p class="lead">Keep your radio net schedules, reminders and check-in history together. Know what's on now, what's coming up next, and how to join.</p><div class="actions"><a class="button" href="#features">Explore features</a><a class="button secondary" href="#support">App information</a></div></div>
-      <div class="preview" aria-label="Illustrative NetWatch schedule preview">
+      <figure class="app-screenshot" id="app-screenshot" hidden>
+        <a href="./netwatch-schedule.webp" aria-label="View full-size NetWatch screenshot">
+          <img id="schedule-image" width="690" height="1536" alt="NetWatch schedule screen displaying local and UTC clocks, search and grouping controls, and upcoming amateur radio, mesh and digital voice nets.">
+        </a>
+        <figcaption>Actual NetWatch Android app screenshot.</figcaption>
+      </figure>
+      <div class="preview" id="illustrative-preview" aria-label="Illustrative NetWatch schedule preview">
         <div class="preview-title">Net<span>Watch</span></div><div class="clocks"><div class="clock"><small>LOCAL</small><b>19:00</b></div><div class="clock"><small>UTC (ZULU)</small><b>01:00</b></div></div>
         <div class="filters"><span class="chip active">All nets</span><span class="chip">Group by mode</span><span class="chip">Filters</span></div>
         <div class="entry"><div><strong>Local repeater net</strong><small>2 m · FM · 19:00 local</small></div><span class="status live">LIVE</span></div>
@@ -55,5 +66,13 @@
     <section class="support" id="support"><div class="wrap"><div><h2>NetWatch for Android</h2><p>For availability, feedback or support, get in touch with the developer.</p></div><a class="button" href="mailto:ka0med.radio@gmail.com?subject=NetWatch%20Support">Contact support</a></div></section>
   </main>
   <footer><div class="wrap footer-row"><span>© 2026 Trey Spooner. All rights reserved.</span><span><a href="../">Apps &amp; Projects</a> · <a href="#privacy">Privacy</a></span></div></footer>
+  <script>
+    const screenshot = document.getElementById('schedule-image');
+    screenshot.addEventListener('load', () => {
+      document.getElementById('app-screenshot').hidden = false;
+      document.getElementById('illustrative-preview').hidden = true;
+    }, {once:true});
+    screenshot.src = './netwatch-schedule.webp';
+  </script>
 </body>
 </html>
