@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243d">
+  <meta name="description" content="NetWatch is an Android schedule and check-in log for amateur radio and mesh nets, with local and UTC time, reminders, and flexible recurring schedules.">
+  <title>NetWatch — Never miss a net</title>
+  <style>
+    :root{--navy:#10243d;--blue:#0d47a1;--signal:#ff8f00;--light:#f3f6fa;--ink:#10243d;--muted:#465d73;--line:#d7e3ef;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--light);line-height:1.65}a{color:inherit}a:focus-visible{outline:3px solid #ff8f00;outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{background:var(--navy);color:white;border-bottom:1px solid #304d6f}nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px 0}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:850;font-size:1.3rem;letter-spacing:-.03em}.brand b{color:#9ac8ff}.brand strong{color:#ffaa40}.mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #49688b;border-radius:13px;background:#173b65}.mark svg{width:30px;height:30px}.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;font-weight:650}.navlinks a{text-decoration:none;color:#d5e3f4}.navlinks a:hover{text-decoration:underline}
+    .hero{background:radial-gradient(ellipse at 80% 30%,#244f80 0,transparent 52%),var(--navy);color:white;padding:clamp(64px,9vw,112px) 0}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}.eyebrow{color:#ffaa40;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:850}h1{font-size:clamp(2.9rem,6.8vw,5.5rem);line-height:1.02;letter-spacing:-.06em;margin:16px 0 22px}h1 span{color:#ffaa40}.lead{max-width:600px;color:#d5e3f4;font-size:1.15rem;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:13px;font-weight:800;text-decoration:none;background:#ff8f00;color:#291300}.button.secondary{background:transparent;border:1px solid #6586ac;color:white}.button:hover{filter:brightness(1.08)}
+    .preview{border:1px solid #49688b;border-radius:26px;background:#132b48;padding:23px;box-shadow:0 25px 75px #07152577}.preview-title{font-size:1.3rem;font-weight:850;color:#9ac8ff}.preview-title span{color:#ffaa40}.clocks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.clock{padding:13px;background:#193453;border-radius:12px}.clock small{display:block;color:#b9cde2;font-size:.7rem;letter-spacing:.1em}.clock b{font-family:ui-monospace,monospace;font-size:1.4rem}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chip{font-size:.75rem;padding:5px 10px;border:1px solid #49688b;border-radius:999px;color:#d5e3f4}.chip.active{background:#90c5ff;color:#002445;border-color:#90c5ff}.entry{padding:17px 0;border-top:1px solid #365675;display:flex;align-items:center;justify-content:space-between;gap:12px}.entry strong,.entry small{display:block}.entry small{color:#c1d5ea;font-size:.82rem}.status{font-weight:750;font-size:.73rem;color:#ffaa40;white-space:nowrap}.status.live{color:#a1edbd}.sample{font-size:.73rem;color:#b8cce1;margin:12px 0 0}
+    section.content{padding:76px 0}.section-head{max-width:680px;margin-bottom:32px}.section-head .eyebrow{color:#a34700}h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.045em;line-height:1.15;margin:10px 0 14px}.section-head p,.feature p,.privacy p{color:var(--muted);margin:0}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.feature{padding:25px;border:1px solid var(--line);background:white;border-radius:20px}.feature-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:#d7e9ff;color:#0d47a1;font-weight:850;font-size:1.25rem}.feature h3{margin:16px 0 6px;font-size:1.12rem}.feature p{font-size:.94rem}
+    .privacy{background:white;border-top:1px solid var(--line)}.privacy-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}.privacy h3{margin:0 0 6px}.privacy article+article{margin-top:24px}.support{padding:44px 0;background:#d7e9ff}.support .wrap{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}.support h2{font-size:1.8rem;margin:0 0 8px}.support p{margin:0;color:var(--muted)}.support .button{background:var(--blue);color:white}footer{padding:28px 0;background:var(--navy);color:#d5e3f4;font-size:.84rem}.footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    @media(max-width:850px){.hero-grid,.privacy-grid{grid-template-columns:1fr;gap:36px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.preview{max-width:520px;width:100%;margin:auto}}
+    @media(max-width:520px){.wrap{width:calc(100% - 28px)}.features{grid-template-columns:1fr}.navlinks{gap:14px}.preview{padding:17px}.entry{gap:8px}section.content{padding:56px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="NetWatch home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13L9 28h14L16 13ZM12 21h8" stroke="#9ac8ff" stroke-width="2"/><circle cx="16" cy="10" r="2.5" fill="#ffaa40"/><path d="M10 5a8 8 0 0 0 0 10M22 5a8 8 0 0 1 0 10M5 2a13 13 0 0 0 0 16M27 2a13 13 0 0 1 0 16" stroke="#ffaa40" stroke-width="1.8"/></svg></span><span><b>Net</b><strong>Watch</strong></span></a>
+    <div class="navlinks"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#support">Support</a><a href="../">All projects</a></div>
+  </nav></header>
+  <main id="top">
+    <section class="hero"><div class="wrap hero-grid">
+      <div><div class="eyebrow">Android · Amateur radio &amp; mesh</div><h1>Never miss <span>a net.</span></h1><p class="lead">Keep your radio net schedules, reminders and check-in history together. Know what's on now, what's coming up next, and how to join.</p><div class="actions"><a class="button" href="#features">Explore features</a><a class="button secondary" href="#support">App information</a></div></div>
+      <div class="preview" aria-label="Illustrative NetWatch schedule preview">
+        <div class="preview-title">Net<span>Watch</span></div><div class="clocks"><div class="clock"><small>LOCAL</small><b>19:00</b></div><div class="clock"><small>UTC (ZULU)</small><b>01:00</b></div></div>
+        <div class="filters"><span class="chip active">All nets</span><span class="chip">Group by mode</span><span class="chip">Filters</span></div>
+        <div class="entry"><div><strong>Local repeater net</strong><small>2 m · FM · 19:00 local</small></div><span class="status live">LIVE</span></div>
+        <div class="entry"><div><strong>Regional HF net</strong><small>40 m · SSB · 19:30 local</small></div><span class="status">IN 30 MIN</span></div>
+        <div class="entry"><div><strong>Mesh community net</strong><small>Mesh · 20:00 local</small></div><span class="status">UPCOMING</span></div>
+        <p class="sample">Illustrative schedule with example nets and times; not live data or an app screenshot.</p>
+      </div>
+    </div></section>
+    <section class="content" id="features"><div class="wrap"><div class="section-head"><div class="eyebrow">Built for radio operators</div><h2>Your nets. Your schedule.</h2><p>Organize recurring nets and keep the information you need to check in at your fingertips.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon" aria-hidden="true">◷</div><h3>Live &amp; upcoming nets</h3><p>See scheduled nets that are in progress and those coming up next, with local and UTC (Zulu) time displays.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">▦</div><h3>Flexible schedules</h3><p>Record recurring nets, including monthly schedules with multiple weekday rules.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">!</div><h3>Net reminders</h3><p>Choose when to receive an Android notification before a net begins, or send the schedule to your calendar app.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">≡</div><h3>Search, filter &amp; group</h3><p>Find nets by mode or band and organize your schedule by mode, band, net type, day or reminder status.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">⌁</div><h3>Analog, digital &amp; mesh</h3><p>Save frequencies, access details, digital modes, mesh channels and check-in instructions. Frequency is optional for nets that do not use one.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">✓</div><h3>Check-in history</h3><p>Log participation, net control station callsigns and notes so you can keep a personal record of your activity.</p></article>
+      </div>
+    </div></section>
+    <section class="content privacy" id="privacy"><div class="wrap privacy-grid"><div><div class="eyebrow" style="color:#a34700">Privacy</div><h2>How NetWatch handles your data</h2><p>Effective December 13, 2026. This notice describes the current Android app.</p></div><div>
+      <article><h3>Information you enter</h3><p>Net schedules, callsigns, access information, notes, check-in history and preferences are stored on your device. The current app does not require an account or implement a developer-operated cloud synchronization service.</p></article>
+      <article><h3>Permissions and sharing</h3><p>NetWatch requests notification permission for reminders and uses Android's boot-completed event to restore reminder scheduling. When you choose to send a net to your calendar or copy details, Android and the app you select handle that information under their own settings and privacy practices.</p></article>
+      <article><h3>Backups and deletion</h3><p>Android system backup and device transfer may include app data, depending on your device and backup settings. Delete nets and check-in entries within NetWatch, or clear its app storage in Android Settings to remove local data. Manage any existing device or cloud backups separately using your Android backup settings.</p></article>
+      <article><h3>Contact</h3><p>For privacy or app support questions, contact <a href="mailto:ka0med.radio@gmail.com">ka0med.radio@gmail.com</a>.</p></article>
+    </div></div></section>
+    <section class="support" id="support"><div class="wrap"><div><h2>NetWatch for Android</h2><p>For availability, feedback or support, get in touch with the developer.</p></div><a class="button" href="mailto:ka0med.radio@gmail.com?subject=NetWatch%20Support">Contact support</a></div></section>
+  </main>
+  <footer><div class="wrap footer-row"><span>© 2026 Trey Spooner. All rights reserved.</span><span><a href="../">Apps &amp; Projects</a> · <a href="#privacy">Privacy</a></span></div></footer>
+</body>
+</html>
