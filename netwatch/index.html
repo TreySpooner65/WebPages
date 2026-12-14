@@ -18,6 +18,11 @@
     @media(max-width:520px){.wrap{width:calc(100% - 28px)}.features{grid-template-columns:1fr}.navlinks{gap:14px}.preview{padding:17px}.entry{gap:8px}section.content{padding:56px 0}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     [hidden]{display:none!important}
+    section.beta{padding:clamp(32px,5vw,52px) 0;background:var(--white);border-bottom:1px solid var(--line)}
+    .beta h2{margin:0 0 14px}
+    .beta-steps{margin:0;padding-inline-start:1.5em}
+    .beta-steps li+li{margin-top:8px}
+    .beta-steps a{color:var(--blue);font-weight:700;text-underline-offset:.2em}
     .app-screenshot{width:min(100%,312px);margin:0 auto;text-align:center}
     .app-screenshot a{display:block;border:7px solid #071525;border-radius:28px;overflow:hidden;background:#f3f6fa;box-shadow:0 25px 65px #07152580}
     .app-screenshot img{display:block;width:100%;height:auto}
@@ -31,7 +36,7 @@
   </nav></header>
   <main id="top">
     <section class="hero"><div class="wrap hero-grid">
-      <div><div class="eyebrow">Android · Amateur radio &amp; mesh</div><h1>Never miss <span>a net.</span></h1><p class="lead">Keep your radio net schedules, reminders and check-in history together. Know what's on now, what's coming up next, and how to join.</p><div class="actions"><a class="button" href="#features">Explore features</a><a class="button secondary" href="#support">App information</a></div></div>
+      <div><div class="eyebrow">Android · Amateur radio &amp; mesh</div><h1>Never miss <span>a net.</span></h1><p class="lead">Keep your radio net schedules, reminders and check-in history together. Know what's on now, what's coming up next, and how to join.</p><div class="actions"><a class="button" href="#beta">Join the Beta</a><a class="button secondary" href="#features">Explore features</a><a class="button secondary" href="#support">App information</a></div></div>
       <figure class="app-screenshot" id="app-screenshot" hidden>
         <a href="./netwatch-schedule.webp" aria-label="View full-size NetWatch screenshot">
           <img id="schedule-image" width="690" height="1536" alt="NetWatch schedule screen displaying local and UTC clocks, search and grouping controls, and upcoming amateur radio, mesh and digital voice nets.">
@@ -47,6 +52,15 @@
         <p class="sample">Illustrative schedule with example nets and times; not live data or an app screenshot.</p>
       </div>
     </div></section>
+    <section class="content beta" id="beta" aria-labelledby="beta-heading">
+      <div class="wrap">
+        <h2 id="beta-heading">Join the NetWatch beta</h2>
+        <ol class="beta-steps">
+          <li><a href="https://share.google/I0Lz0h9OI6YM4OSvH">Join the Google group</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.aistudio.netwatch.qr7k2m">Download NetWatch on Google Play</a></li>
+        </ol>
+      </div>
+    </section>
     <section class="content" id="features"><div class="wrap"><div class="section-head"><div class="eyebrow">Built for radio operators</div><h2>Your nets. Your schedule.</h2><p>Organize recurring nets and keep the information you need to check in at your fingertips.</p></div>
       <div class="features">
         <article class="feature"><div class="feature-icon" aria-hidden="true">◷</div><h3>Live &amp; upcoming nets</h3><p>See scheduled nets that are in progress and those coming up next, with local and UTC (Zulu) time displays.</p></article>
@@ -63,7 +77,7 @@
       <article><h3>Backups and deletion</h3><p>Android system backup and device transfer may include app data, depending on your device and backup settings. Delete nets and check-in entries within NetWatch, or clear its app storage in Android Settings to remove local data. Manage any existing device or cloud backups separately using your Android backup settings.</p></article>
       <article><h3>Contact</h3><p>For privacy or app support questions, contact <a href="mailto:ka0med.radio@gmail.com">ka0med.radio@gmail.com</a>.</p></article>
     </div></div></section>
-    <section class="support" id="support"><div class="wrap"><div><h2>NetWatch for Android</h2><p>For availability, feedback or support, get in touch with the developer.</p></div><a class="button" href="mailto:ka0med.radio@gmail.com?subject=NetWatch%20Support">Contact support</a></div></section>
+    <section class="support" id="support"><div class="wrap"><div><h2>NetWatch for Android</h2><p>For feedback or support, get in touch with the developer.</p></div><a class="button" href="mailto:ka0med.radio@gmail.com?subject=NetWatch%20Support">Contact support</a></div></section>
   </main>
   <footer><div class="wrap footer-row"><span>© 2026 Trey Spooner. All rights reserved.</span><span><a href="../">Apps &amp; Projects</a> · <a href="#privacy">Privacy</a></span></div></footer>
   <script>

@@ -26,7 +26,11 @@ h1{font-size:clamp(3.4rem,7.4vw,6.9rem);letter-spacing:-.07em}
 .button{font-weight:740;font-size:.93rem;border-radius:7px;padding:12px 17px;display:inline-flex;align-items:center;gap:8px}
 .primary{background:var(--amber);color:#171d1c}.primary:hover{background:#ffd092}
 .secondary{border:1px solid #778583;background:#101b20}.secondary:hover{background:#25353a}
-.availability{font-size:.8rem;color:var(--muted);margin-top:13px}
+.beta{padding-block:clamp(32px,5vw,52px);background:#142125;border-bottom:1px solid var(--line)}
+.beta h2{margin-bottom:14px}
+.beta-steps{margin:0;padding-inline-start:1.5em}
+.beta-steps li+li{margin-top:8px}
+.beta-steps a{color:var(--amber);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
 .section{padding-block:clamp(50px,7vw,86px)}
 h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.06em;margin-bottom:30px}
 .cards,.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
