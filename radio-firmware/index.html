@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14332c">
+  <meta name="description" content="Browse custom amateur radio firmware by exact radio model, compare supported features, and suggest projects for the directory.">
+  <title>Amateur Radio Firmware Directory | KA0MED</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./directory.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#directory">Skip to radio models</a>
+  <header class="site-header">
+    <nav class="wrap topbar" aria-label="Site">
+      <a class="home" href="../"><span class="station">KA0MED</span><span>Apps &amp; Projects</span></a>
+      <a class="button button-outline" href="https://github.com/TreySpooner65/WebPages/issues/new?template=firmware.yml">Submit firmware <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <h1>Amateur radio<br>firmware directory</h1>
+          <p>Find custom firmware for your radio, compare supported features, and visit the project for releases and installation instructions.</p>
+        </div>
+        <div class="spectrum" aria-hidden="true">
+          <div class="bars"></div>
+          <div class="scale"><span>144</span><span>145</span><span>146</span><span>147</span><span>148 MHz</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap directory" id="directory">
+      <aside>
+        <nav class="models" aria-labelledby="model-heading">
+          <h2 id="model-heading">Radio models</h2>
+          <ul>
+            <li><a href="#baofeng-dm-32uv">Baofeng DM-32UV</a></li>
+            <li><a href="#baofeng-dm-1701">Baofeng DM-1701</a></li>
+            <li><a href="#quansheng-uv-k5">Quansheng UV-K5</a></li>
+            <li><a href="#tyt-md-380">TYT MD-380</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div>
+        <div class="search" hidden>
+          <label for="firmware-search">Search the directory</label>
+          <div class="search-row">
+            <input id="firmware-search" type="search" placeholder="Model, firmware, or feature">
+            <button id="clear-search" type="button" hidden>Clear</button>
+          </div>
+          <p id="result-count" role="status"></p>
+        </div>
+        <p id="empty" class="empty" hidden>No matching firmware. Try a different model name or feature.</p>
+
+        <div id="firmware-list">
+          <section class="model" id="baofeng-dm-32uv" aria-labelledby="heading-dm32">
+            <h2 id="heading-dm32">Baofeng DM-32UV</h2>
+            <article class="card" data-keywords="dm32 dm-32">
+              <figure>
+                <img src="./assets/dm32.png" alt="RadioFoundry dual-watch screen for the DM-32UV" loading="lazy" width="220" height="310">
+                <figcaption>RadioFoundry UI simulator</figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>RadioFoundry</h3>
+                <p>Replacement firmware with analog FM and DMR voice, bidirectional APRS, GPS data, and digital hotspot operation on this model.</p>
+                <ul class="features" aria-label="Features"><li>FM</li><li>DMR</li><li>APRS</li><li>Hotspot</li></ul>
+                <a class="project" href="https://github.com/RadioFoundry/RadioFoundry#radios-and-status" aria-label="RadioFoundry project and compatibility for Baofeng DM-32UV">Project &amp; compatibility <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </section>
+
+          <section class="model" id="baofeng-dm-1701" aria-labelledby="heading-dm1701">
+            <h2 id="heading-dm1701">Baofeng DM-1701</h2>
+            <article class="card">
+              <figure>
+                <img src="./assets/dm1701.png" alt="RadioFoundry group-call screen for the DM-1701" loading="lazy" width="150" height="120">
+                <figcaption>RadioFoundry UI simulator</figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>RadioFoundry</h3>
+                <p>Replacement firmware with analog FM, DMR voice and data, text messaging, scanning, and hotspot operation.</p>
+                <ul class="features" aria-label="Features"><li>FM</li><li>DMR</li><li>Messaging</li><li>Hotspot</li></ul>
+                <a class="project" href="https://github.com/RadioFoundry/RadioFoundry#radios-and-status" aria-label="RadioFoundry project and compatibility for Baofeng DM-1701">Project &amp; compatibility <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </section>
+
+          <section class="model" id="quansheng-uv-k5" aria-labelledby="heading-uvk5">
+            <h2 id="heading-uvk5">Quansheng UV-K5</h2>
+            <article class="card">
+              <figure class="photo">
+                <img src="https://user-images.githubusercontent.com/148579604/279615962-80dfe424-f5d4-432b-9b95-32d116db9bd9.JPG" alt="Quansheng handheld showing the egzumer spectrum analyzer" loading="lazy" referrerpolicy="no-referrer">
+                <figcaption><a href="https://github.com/egzumer/uv-k5-firmware-custom/wiki/Spectrum-analyzer">egzumer project wiki</a></figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>egzumer UV-K5 Custom Firmware</h3>
+                <p>Adds a spectrum analyzer, improved AM reception, faster scanning, and on-radio channel name editing. Check the project’s build options for feature availability.</p>
+                <ul class="features" aria-label="Features"><li>Spectrum analyzer</li><li>AM receive</li><li>Scanning</li></ul>
+                <a class="project" href="https://github.com/egzumer/uv-k5-firmware-custom#main-features">Project &amp; features <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </section>
+
+          <section class="model" id="tyt-md-380" aria-labelledby="heading-md380">
+            <h2 id="heading-md380">TYT MD-380</h2>
+            <article class="card" data-keywords="tytera uhf vhf">
+              <figure class="photo">
+                <img src="https://raw.githubusercontent.com/OpenRTX/openrtx.github.io/master/_media/md380_mod_rtx.jpg" alt="TYT MD-380 running OpenRTX" loading="lazy" referrerpolicy="no-referrer">
+                <figcaption><a href="https://openrtx.org/">OpenRTX project photo</a></figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>OpenRTX</h3>
+                <p>Open-source firmware with analog FM and M17. The UHF MD-380 supports M17 transmit and receive with the documented hardware modification. The VHF variant has M17 receive support.</p>
+                <ul class="features" aria-label="Features"><li>FM</li><li>M17</li><li>Hardware modification</li></ul>
+                <a class="project" href="https://openrtx.org/#/dev_status">Project &amp; compatibility <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+            <article class="card">
+              <figure class="photo">
+                <img src="https://raw.githubusercontent.com/travisgoodspeed/md380tools/master/md380org/static/features/calllog.jpg" alt="MD380Tools showing a list of recent DMR calls" loading="lazy" referrerpolicy="no-referrer">
+                <figcaption><a href="https://md380.org/features/calllog/">MD380Tools project photo</a></figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>MD380Tools</h3>
+                <p>Firmware patches for the MD-380 that add a scrolling DMR call log showing recent callsigns or IDs. The project documents separate builds for supported hardware variants.</p>
+                <ul class="features" aria-label="Features"><li>DMR</li><li>Call log</li></ul>
+                <a class="project" href="https://github.com/travisgoodspeed/md380tools">Project &amp; installation <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <section class="contribute" aria-labelledby="contribute-heading">
+          <h2 id="contribute-heading">Know another firmware?</h2>
+          <p>Send the exact radio model, project link, and supported features. Submissions are public GitHub issues and are reviewed before listing. A GitHub account is required.</p>
+          <a class="button button-primary" href="https://github.com/TreySpooner65/WebPages/issues/new?template=firmware.yml">Suggest a listing <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Check the project’s instructions and your radio’s hardware revision before flashing.</p>
+      <a href="https://github.com/TreySpooner65/WebPages/tree/main/radio-firmware">View directory source <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

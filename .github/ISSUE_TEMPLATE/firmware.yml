@@ -1,0 +1,45 @@
+name: Firmware directory submission
+description: Suggest a custom radio firmware or correct an existing listing.
+title: "[Firmware directory] "
+body:
+  - type: markdown
+    attributes:
+      value: Share publicly available information. Maintainers review submissions before updating the directory.
+  - type: input
+    id: model
+    attributes:
+      label: Exact radio make and model
+      description: Include the region, band variant, or model suffix if it affects compatibility.
+      placeholder: Baofeng DM-32UV
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware name
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Official project URL
+      description: Link to the project repository, website, or release documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: Features supported on this radio
+      description: Include links that document the features and note any experimental or receive-only capabilities.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and installation notes
+      description: List any hardware revisions, modifications, or build requirements. Link to the official installation instructions if available.
+  - type: textarea
+    id: image
+    attributes:
+      label: Photo or screenshot
+      description: Provide a URL, credit, and license or permission to publish the image. You may also attach an image you own and specify how it may be reused.
